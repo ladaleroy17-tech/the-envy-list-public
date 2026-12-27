@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Envy List | California County Inmate Locator Directory</title>
+<style>
+:root{--navy:#18283b;--gold:#c5a45b;--ink:#202733;--muted:#637083;--paper:#f5f6f8;--line:#e1e5eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:30px 20px 26px;border-bottom:5px solid var(--gold)}.wrap{max-width:960px;margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#e5d5ae;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.08;margin:9px 0}header p{max-width:720px;margin:12px 0 0;color:#e8edf4}
+main{max-width:960px;margin:24px auto;padding:0 16px 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 5px 18px #18283b0a}
+h2{font-size:1.35rem;margin:0 0 8px;color:var(--navy)}p{margin:8px 0}.muted{color:var(--muted)}
+label{font-weight:700;display:block;margin:14px 0 6px}select{width:100%;max-width:520px;padding:13px;border:1px solid #b9c3cf;border-radius:9px;background:white;color:var(--ink);font:inherit}
+button,.action{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:12px 17px;border-radius:9px;font-weight:650;margin-top:12px;border:0;cursor:pointer;font:inherit}
+button:hover,.action:hover{background:#263e59}.status{margin-top:14px;padding:13px 15px;border-radius:9px;background:#f1f4f7;color:#39485a}
+.note{border-left:4px solid var(--gold);background:#faf7ef;padding:13px 15px;border-radius:8px;margin-top:14px}
+.small{font-size:.9rem}.tag{display:inline-block;border:1px solid #d9c99f;color:#6e5725;background:#fbf7ed;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.county{border:1px solid var(--line);padding:12px;border-radius:10px;background:#fbfcfd}.county a{color:#174f83;font-weight:650;text-decoration:underline;text-underline-offset:3px}.county p{font-size:.86rem;color:var(--muted);margin:3px 0 0}
+footer{background:#eef1f5;color:#526071;padding:20px;text-align:center;font-size:.88rem}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">The Envy List</div><h1>California County Inmate Locator Directory</h1>
+<p>Choose a county to open its official inmate search, custody list, booking log, or jail information page.</p></div></header>
+<main>
+<nav class="wrap" aria-label="Page navigation" style="padding:12px 20px"><a href="#county">County locator</a> · <a href="#cant-find-them">Can’t find them?</a></nav>
+
+<section class="panel"><span class="tag">All 58 California counties</span><h2>Choose your county</h2>
+<p>Each county operates its own jail information system. Select a county below, then open the county’s own resource.</p>
+<label for="county">California county</label><select id="county"><option value="0">Alameda County</option>
+<option value="1">Alpine County</option>
+<option value="2">Amador County</option>
+<option value="3">Butte County</option>
+<option value="4">Calaveras County</option>
+<option value="5">Colusa County</option>
+<option value="6">Contra Costa County</option>
+<option value="7">Del Norte County</option>
+<option value="8">El Dorado County</option>
+<option value="9">Fresno County</option>
+<option value="10">Glenn County</option>
+<option value="11">Humboldt County</option>
+<option value="12">Imperial County</option>
+<option value="13">Inyo County</option>
+<option value="14">Kern County</option>
+<option value="15">Kings County</option>
+<option value="16">Lake County</option>
+<option value="17">Lassen County</option>
+<option value="18">Los Angeles County</option>
+<option value="19">Madera County</option>
+<option value="20">Marin County</option>
+<option value="21">Mariposa County</option>
+<option value="22">Mendocino County</option>
+<option value="23">Merced County</option>
+<option value="24">Modoc County</option>
+<option value="25">Mono County</option>
+<option value="26">Monterey County</option>
+<option value="27">Napa County</option>
+<option value="28">Nevada County</option>
+<option value="29">Orange County</option>
+<option value="30">Placer County</option>
+<option value="31">Plumas County</option>
+<option value="32">Riverside County</option>
+<option value="33">Sacramento County</option>
+<option value="34">San Benito County</option>
+<option value="35">San Bernardino County</option>
+<option value="36">San Diego County</option>
+<option value="37">San Francisco County</option>
+<option value="38">San Joaquin County</option>
+<option value="39">San Luis Obispo County</option>
+<option value="40">San Mateo County</option>
+<option value="41">Santa Barbara County</option>
+<option value="42">Santa Clara County</option>
+<option value="43">Santa Cruz County</option>
+<option value="44">Shasta County</option>
+<option value="45">Sierra County</option>
+<option value="46">Siskiyou County</option>
+<option value="47">Solano County</option>
+<option value="48">Sonoma County</option>
+<option value="49">Stanislaus County</option>
+<option value="50">Sutter County</option>
+<option value="51">Tehama County</option>
+<option value="52">Trinity County</option>
+<option value="53">Tulare County</option>
+<option value="54">Tuolumne County</option>
+<option value="55">Ventura County</option>
+<option value="56">Yolo County</option>
+<option value="57">Yuba County</option></select><br>
+<button id="openBtn" type="button">Open County Resource ↗</button>
+<div class="status" id="status" aria-live="polite">San Bernardino County selected. Choose “Open County Resource” to visit the official Sheriff’s Department locator.</div>
+<div class="note"><strong>Important:</strong> Some counties do not provide a public online inmate search. For those counties, this directory opens the official jail or Sheriff’s information page so families can contact the facility. Alpine and Sierra direct users to the neighboring county system identified in the directory source.</div>
+</section>
+<section class="panel"><h2>Browse all counties</h2><div class="grid" id="countyGrid"></div></section>
+<section class="panel"><h2>Know which resource you need</h2>
+<ul><li><strong>County jail:</strong> Use the county resource selected above for someone who may be in a local county facility.</li>
+<li><strong>California state prison:</strong> County jail searches do not cover state prison custody. Use the <a href="https://inmatelocator.cdcr.ca.gov/" target="_blank" rel="noopener">California Department of Corrections and Rehabilitation inmate locator</a>.</li>
+<li><strong>Federal custody:</strong> Use the <a href="https://www.bop.gov/inmateloc/" target="_blank" rel="noopener">Federal Bureau of Prisons inmate locator</a>.</li>
+</ul>
+<p class="muted small">A recent arrest may not appear immediately. Booking and posting times vary by county. Confirm current custody status and visitation instructions directly with the responsible agency.</p>
+</section>
+
+<section class="panel">
+<h2>Visitation rules and facility policies</h2>
+<p>County locator pages are only the starting point. Before a family travels, check the selected jail's current rules for:</p>
+<ul>
+<li>Who may visit, visitor age limits, and whether minors need an accompanying adult.</li>
+<li>Visitor registration, identity documents, approval, and background screening.</li>
+<li>How appointments are booked, cancellation rules, and visit length or frequency.</li>
+<li>On-site versus video visits, visitor fees, and available visiting hours.</li>
+<li>Dress code, prohibited items, search procedures, and conduct requirements.</li>
+<li>Special arrangements, accessibility, attorney visits, and religious or professional visits.</li>
+<li>What happens if the facility is on lockdown or an inmate is moved or released.</li>
+</ul>
+<div class="note"><strong>Verification standard:</strong> These are research categories, not one statewide rule. The Envy List will display each county's own published policy, the official source link, the date checked, and any points that the county does not clearly publish. Never assume a rule in one county applies to another.</div>
+</section>
+
+<section class="panel">
+<h2>County visitation policies — verified research</h2>
+<p>Policies differ by county and sometimes by facility. The first three county profiles below are based on official Sheriff’s Department sources checked December 26, 2026.</p>
+<div class="county"><h3>San Bernardino County</h3>
+<ul>
+<li>For the four main detention facilities, published visits are Wednesday through Saturday, 8:30 a.m. to 7:00 p.m.; facility-specific schedules may differ.</li>
+<li>Book one day ahead through the inmate locator. No same-day visits. Arrive 30 minutes early; late arrivals may be turned away.</li>
+<li>The published general limit is two visits per week, totaling one hour. The four main facilities generally allow two visitors per inmate; minor-visitor exceptions apply.</li>
+<li>Bring valid government photo identification. Visitors and belongings may be searched. Cell phones, recording devices, and tobacco are prohibited; dress-code and child-supervision rules apply.</li>
+<li>Official pages conflict on telephone hours: the locator says Tuesday–Saturday, 9 a.m.–3 p.m.; the Corrections overview lists Tuesday–Saturday, 8 a.m.–5:30 p.m., while detailed instructions list Tuesday–Friday, 9 a.m.–3 p.m. Confirm by calling before relying on a time.</li>
+</ul>
+<p><a href="https://wp.sbcounty.gov/sheriff/corrections/inmate-locator/" target="_blank" rel="noopener">Official inmate locator and scheduling ↗</a> · <a href="https://wp.sbcounty.gov/sheriff/corrections/" target="_blank" rel="noopener">Official Corrections rules and facility details ↗</a></p></div>
+<div class="county"><h3>Riverside County</h3>
+<ul>
+<li>Call the visiting number shown on the specific jail’s facility page between 9 a.m. and 5 p.m. to schedule, generally one day before the visit.</li>
+<li>General rule: up to two visits per week, approximately 45 minutes each, and no more than two adults and two children per visit.</li>
+<li>Visitors must be 18 or older; anyone under 18 must be accompanied by a parent or legal guardian. Valid government photo ID is required.</li>
+<li>Visitors may be searched and checked for warrants. Weapons, drugs, alcohol, cameras, knives, food and drink in visiting areas, and smoking are prohibited. Dress and conduct rules apply.</li>
+<li>Each facility has its own visiting hours and requirements; check the facility page before scheduling.</li>
+</ul>
+<p><a href="https://www.riversidesheriff.org/237/Jail-Visiting-and-Schedules" target="_blank" rel="noopener">Official Riverside visiting rules and schedules ↗</a></p></div>
+<div class="county"><h3>Los Angeles County</h3>
+<ul>
+<li>Public visits must be scheduled in advance through the Sheriff’s Department visitation system; it allows scheduling up to seven days ahead, subject to facility availability. Walk-ins are not accepted.</li>
+<li>Arrive 60 minutes early at Pitchess Detention Center, NCCF, and Men’s Central Jail; arrive at least 30 minutes early at other locations.</li>
+<li>Facility-specific schedules and requirements apply. Visitors must follow staff directions and child-supervision requirements. Electronic and recording devices are prohibited in visiting areas.</li>
+</ul>
+<p><a href="https://visit.lasd.org/VisitorKiosk/app?component=englishButton&page=Home&service=direct&sp=Sen_US" target="_blank" rel="noopener">Official LA County visitation scheduler ↗</a> · <a href="https://app5.lasd.org/iic/" target="_blank" rel="noopener">Official LA County inmate information ↗</a></p></div>
+<div class="note"><strong>Research status:</strong> Three county profiles are currently documented. The other 55 counties still need individual official-source review for booking, days and hours, visitor eligibility, ID, minors, dress code, prohibited items, cancellations, and special visits. No statewide rule is assumed. Each profile should show its source and last-checked date.</div>
+</section>
+
+<section class="panel" id="visitation-research">
+<h2>County visitation rules — researched profiles</h2>
+<p class="muted">Official county sources checked December 26, 2026. Rules below are county- and sometimes facility-specific. Always reopen the official source before traveling because schedules and availability can change.</p>
+<div class="county"><h3>San Bernardino County</h3><p>Use the official Inmate Locator to find the person, then select the visit-scheduling link in the inmate record. Online scheduling is available Tuesday at midnight through Saturday at 11:59 p.m. Reservations are made one day ahead; no same-day visits. The county says to arrive 30 minutes early. Its Corrections page lists visits Wednesday through Saturday, 8:30 a.m. to 7:00 p.m., generally up to two visitors and two visits per week totaling one hour. Telephone scheduling is also listed, but official pages show different call-hour ranges; confirm by phone.</p><p><a href="https://wp.sbcounty.gov/sheriff/corrections/inmate-locator/" target="_blank" rel="noopener">Official inmate locator and visit scheduling</a> · <a href="https://wp.sbcounty.gov/sheriff/corrections/" target="_blank" rel="noopener">Official Corrections rules and facilities</a></p></div>
+<div class="county"><h3>Riverside County</h3><p>Call the visiting number listed on the specific facility page, generally between 9 a.m. and 5 p.m., to schedule one day before the visit. General rules state up to two visits per week, approximately 45 minutes each, and up to two adults plus two children. Government photo identification is required; visitors may be searched and subject to warrant checks. Each facility has its own hours and requirements.</p><p><a href="https://www.riversidesheriff.org/237/Jail-Visiting-and-Schedules" target="_blank" rel="noopener">Official Riverside visiting rules and schedules</a> · <a href="https://www.riversidesheriff.org/213/Inmate-Information/" target="_blank" rel="noopener">Official inmate information</a></p></div>
+<div class="county"><h3>Los Angeles County</h3><p>Public visits are scheduled through the Sheriff’s Department visitation system. Visiting hours and check-in requirements vary by facility. The official visitor portal says visitors must bring valid photo identification; minors must be registered, accompanied by, and supervised by a parent or verifiable legal guardian. Check the selected facility’s current instructions before going.</p><p><a href="https://visit.lasd.org/" target="_blank" rel="noopener">Official LASD visitation portal</a> · <a href="https://app5.lasd.org/iic/" target="_blank" rel="noopener">Official LASD inmate information</a></p></div>
+<div class="county"><h3>Orange County</h3><p>Public visiting is generally limited to four visits per inmate each week, one per day Friday through Monday. Appointments are required and must be made at least 24 hours ahead. Scheduling numbers and hours differ by facility. Government-issued photo identification is required; the Theo Lacy page allows up to two adults and two minors. Confirm the selected facility’s page because the rules and phone numbers differ.</p><p><a href="https://www.ocsheriff.gov/page/visiting-hours-information" target="_blank" rel="noopener">Official Orange County visiting information</a> · <a href="https://ocsheriff.gov/inmate_information_system" target="_blank" rel="noopener">Official inmate information system</a></p></div>
+<div class="county"><h3>San Diego County</h3><p>In-person visits are available five days a week, with no visits Tuesday or Wednesday. Reservations must be made at least 24 hours ahead; same-day scheduling and walk-ins are not accepted. Up to three visitors, including children, may attend. Check-in is generally 30 minutes early, or 60 minutes at specified facilities. Separate video visits are available seven days a week, with their own booking rules.</p><p><a href="https://www.sdsheriff.gov/bureaus/detention-services-bureau/visiting" target="_blank" rel="noopener">Official San Diego visiting rules</a> · <a href="https://apps.sdsheriff.net/wij/" target="_blank" rel="noopener">Official Who’s in Jail</a></p></div>
+<div class="county"><h3>Madera County</h3><p>The county’s visiting page says on-site and off-site visitation are held seven days a week through the JailATM video-visitation platform. Visitors must create an account and schedule their own visits. Valid photo identification is required. The page should be checked for current session availability and any facility-specific conditions before booking.</p><p><a href="https://www.maderacounty.com/government/corrections/visiting-information" target="_blank" rel="noopener">Official Madera visiting information</a></p></div>
+<div class="county"><h3>Amador County</h3><p>Regular visits are scheduled by housing group: male housing on Saturday and Sunday, female housing on Saturday and Sunday, with separate special-housing appointments on Fridays. Standard visits last 30 minutes; incarcerated people are generally allowed two half-hour visits per week, with no more than two visitors in a booth. Visitors need photo identification. The county publishes eligibility restrictions, including exclusions for people currently on supervision or recently confined in the county jail. Confirm the current housing schedule and eligibility with the jail before traveling.</p><p><a href="https://www.amadorsheriff.org/corrections-divisions/amador-jail/visiting" target="_blank" rel="noopener">Official Amador visiting rules</a> · <a href="https://www.amadorsheriff.org/" target="_blank" rel="noopener">Amador Sheriff's Office</a></p></div>
+<div class="county"><h3>Calaveras County</h3><p>Most visits are requested and scheduled through the county's Securus visitation portal. New visitor registrations and Sunday visit requests must be submitted by 2 p.m. on the preceding Friday. Visitors 16 and older must show government photo ID with a current address. Visitors 17 and younger must be accompanied by a parent or guardian unless the Jail Commander or designee approves otherwise. Check the county page for current visiting days and session availability.</p><p><a href="https://www.calaverascounty.gov/sheriff/Detention-Facility/Visiting-Inmates" target="_blank" rel="noopener">Official Calaveras visiting rules</a> · <a href="https://securustech.online/#/facilities-we-serve" target="_blank" rel="noopener">Securus scheduling portal</a></p></div>
+<div class="county"><h3>Kern County</h3><p>Kern County publishes on-site and remote video-visiting rules. Visitors age 16 and older must present acceptable identification; visitors under 18 must be accompanied by a parent or legal guardian. The county restricts items brought into video-visiting rooms and publishes a detailed dress code. Use the official Inmate Info search to identify the person's facility, then confirm that facility's current scheduling availability and instructions.</p><p><a href="https://kernsheriff.org/public-visiting" target="_blank" rel="noopener">Official Kern public-visiting rules</a> · <a href="https://kernsheriff.org/inmate-info" target="_blank" rel="noopener">Kern inmate information</a></p></div>
+<div class="county"><h3>Mariposa County</h3><p>Visiting is organized by housing block, with published weekly time windows. Incarcerated people receive a one-hour weekly visiting allowance that may be split into shorter visits. Visits are non-contact. Visitors need valid photo ID; no more than two visitors may attend at one time. Minors must be accompanied as described in the county's rules. The jail asks visitors to call (209) 966-3616 to confirm current status and the schedule for the person's housing assignment.</p><p><a href="https://mariposacounty.gov/2340/Visiting" target="_blank" rel="noopener">Official Mariposa visiting schedule and rules</a> · <a href="https://www.mariposacounty.gov/603/Adult-Detention-Facility" target="_blank" rel="noopener">Adult Detention Facility and contact</a></p></div>
+<div class="county"><h3>Placer County</h3><p>Placer's rules vary by jail. At South Placer Jail, on-site and remote visits must be registered and scheduled at least 24 hours ahead through the county's listed video-visitation provider. Visitors must check in 30 minutes before the scheduled session. Auburn Jail has a separate check-in process and visitors should consult the in-custody report or call the facility for current session times. The county states that general contact visits at the Adult Correctional Facility in Roseville are suspended; professional contact visits in Auburn require case-by-case approval.</p><p><a href="https://www.placer.ca.gov/2494/Jail-Video-Visitation" target="_blank" rel="noopener">Official Placer jail and video-visitation rules</a> · <a href="https://www.placer.ca.gov/2527/Our-Jails" target="_blank" rel="noopener">Official Placer jail locations and visiting contacts</a></p></div>
+<div class="county"><h3>Plumas County</h3><p>Visits are appointment-only; the county says the former first-come, first-served process is no longer used. Call the jail at (530) 283-6267 to schedule. The county publishes different time blocks by housing classification and day. A current valid ID is required; minors must be supervised by a parent or legal guardian. Visitors should leave personal items, including phones and recording devices, in their vehicles.</p><p><a href="https://plumascounty.us/2514/Visitation" target="_blank" rel="noopener">Official Plumas visitation schedule and rules</a></p></div>
+<div class="county"><h3>Shasta County</h3><p>In-person visits resumed September 8, 2026. Visitors must submit the county's visitation request form seven days before the requested appointment; requests are not accepted more than 30 days ahead. The county's published general schedule is 7:30 a.m. to 11:30 a.m. and 6 p.m. to 10 p.m. daily, with an additional weekend period from 12:30 p.m. to 4:30 p.m. Visits are generally 30 minutes, twice weekly, with a maximum of one adult and one minor per visit. Visitors need verifiable ID and are subject to screening and search procedures. Confirm the posted schedule before going because construction may cause delays.</p><p><a href="https://www.shastacounty.gov/1444/Shasta-County-Jail" target="_blank" rel="noopener">Official Shasta County Jail, visitation, and custody information</a></p></div>
+<div class="county"><h3>Tulare County</h3><p>Tulare County publishes internet video-visitation hours for the Bob Wiley, Adult Pre-Trial, and South County Detention Facilities. Remote visits are listed daily from 7:45 a.m. to 10:30 p.m. Pacific Time, with specific booking windows. The county lists a $7.50 charge per 30-minute internet visit. South County also has on-site video-visiting hours. Availability and rules differ by facility; use the county's scheduling and registration link for current openings.</p><p><a href="https://tularecounty.ca.gov/sheriff/divisions/detentions1/detentions-operations/inmate-services/video-visitation" target="_blank" rel="noopener">Official Tulare video-visitation rules, hours, and fees</a></p></div>
+<div class="note"><strong>Research status:</strong> Fourteen county profiles now have official visitation information documented in this section: the six previously listed counties plus Amador, Calaveras, Kern, Mariposa, Placer, Plumas, Shasta, and Tulare. The remaining 44 counties still need the same individual official-source review. A county booking link or custody phone number alone does not count as a verified visitation policy. No statewide rule is assumed; check each facility's current instructions before travel.</div> The other 52 county profiles are not yet verified to the same standard. Where a county has only a jail contact page, no public locator, or unclear rules, the directory must say so rather than invent a search link or statewide visitation rule. This is a research-in-progress directory, not legal advice or a substitute for the jail’s current instructions.</div>
+</section>
+
+
+<section class="panel" id="cant-find-them" aria-labelledby="cant-find-title">
+<span class="tag">Family help guide</span>
+<h2 id="cant-find-title">Can’t Find Them? Start Here.</h2>
+<p><strong>If you are worried about someone, take this one step at a time.</strong> A person may not appear in a jail search right away, may be held in a different county, or may be in a state, federal, or immigration system. A search result is a lead—not final confirmation. Always confirm directly with the agency holding the person.</p>
+<div class="note"><strong>First: is this a missing-person emergency?</strong><br>If you do not know where the person is and you are concerned they may be missing, endangered, injured, or a child, contact local law enforcement immediately. California has <strong>no waiting period</strong> to report someone missing. Call 911 if there is immediate danger, a child under 17 is missing, or foul play is suspected. Do not wait for jail searches to finish.</div>
+<h3>Step 1 — Search the county where the arrest may have happened</h3>
+<ol>
+<li>Use the <a href="#county">58-county locator at the top of this page</a>. Start with the county where the person was last seen, stopped, arrested, or where an incident occurred.</li>
+<li>Open the county’s official sheriff or jail resource. Search using the person’s legal first and last name. If the county’s system allows it, try a date of birth, booking number, or spelling variation.</li>
+<li>If there is no result, do not assume the person is not in custody. Booking, identity confirmation, transfers, and website updates can take time, and some counties do not publish a public inmate search.</li>
+</ol>
+<h3>Step 2 — Call the jail or sheriff’s custody desk</h3>
+<p>Use the phone number on the county’s official website—not a number from an advertisement, social-media post, or an unofficial people-search service. Ask for the booking desk, inmate information, or custody records unit.</p>
+<div class="note"><strong>What to say:</strong><br>“Hello. I’m trying to confirm whether a family member is in your custody. Their full legal name is [name], date of birth is [date], and they were last known to be in [city or area] around [date and time]. Can you tell me whether they are booked, awaiting booking, transferred, released, or being held at another facility? If you can’t share that information, which official office should I contact?”</div>
+<h3>Step 3 — Check the other systems that may apply</h3>
+<div class="panel" style="box-shadow:none;margin-top:12px">
+<h3>California state prison</h3>
+<p>Use the California Department of Corrections and Rehabilitation’s <a href="https://ciris.mt.cdcr.ca.gov/" target="_blank" rel="noopener">CIRIS incarcerated-person search</a>. CDCR says the public search can contain errors or omissions and may not show every person or the most current location. If you cannot locate someone, contact CDCR’s Identification Unit at <strong>(279) 223-4030</strong>, Monday–Friday, excluding holidays, 8:00 a.m.–4:30 p.m. Pacific Time.</p>
+<p><a href="https://www.cdcr.ca.gov/family-resources/" target="_blank" rel="noopener">CDCR Family &amp; Friends Resources</a> · <a href="https://www.cdcr.ca.gov/family-resources/how-to-contact-an-incarcerated-person/" target="_blank" rel="noopener">How to contact someone in state prison</a></p>
+</div>
+<div class="panel" style="box-shadow:none;margin-top:12px">
+<h3>Federal prison</h3>
+<p>Use the <a href="https://www.bop.gov/inmateloc/" target="_blank" rel="noopener">Federal Bureau of Prisons inmate locator</a> for federal inmates incarcerated from 1982 to the present. A person shown as released or not in BOP custody may still be held by another law-enforcement or correctional system.</p>
+</div>
+<div class="panel" style="box-shadow:none;margin-top:12px">
+<h3>Immigration detention</h3>
+<p>If there is a reason to believe the person is in immigration custody, use ICE’s <a href="https://locator.ice.gov/odls/" target="_blank" rel="noopener">Online Detainee Locator System</a>. It searches people currently in ICE custody or people who were in CBP custody for more than 48 hours. The system cannot search for anyone under 18. Search details must match; the system asks for country of birth and either a nine-digit A-number or biographical information. If the person does not appear, use the official ICE contact information on that page or contact the relevant ICE field office.</p>
+</div>
+<div class="panel" style="box-shadow:none;margin-top:12px">
+<h3>Custody alerts in participating California counties</h3>
+<p><a href="https://vinelink.vineapps.com/state/ca" target="_blank" rel="noopener">California VINE</a> can provide custody-status information and notifications when a status changes in participating agencies. Register for alerts if available and follow the service’s privacy instructions. If an agency is offline or a record is unavailable, contact the facility directly. VINE is not a substitute for confirming a person’s location with the jail.</p>
+<p>California VINE phone support: <strong>1-877-411-5588</strong>, available 24 hours a day, 7 days a week.</p>
+</div>
+<h3>Step 4 — If the person is under 18</h3>
+<p>Adult jail and prison locators may not show youth in juvenile custody. Contact the county’s official juvenile hall, probation department, or youth detention agency directly. If the child is missing or may be in danger, report it to law enforcement immediately; do not wait for an online search.</p>
+<h3>Step 5 — Get ready before you call</h3>
+<ul>
+<li>Full legal name and any known spelling variations or aliases.</li>
+<li>Date of birth; approximate age if the exact date is unknown.</li>
+<li>Last known city, address, or location; date and approximate time last seen.</li>
+<li>Possible arresting agency, incident location, or county.</li>
+<li>Booking number, CDCR number, BOP register number, or A-number, if known.</li>
+<li>Your name and a callback number. Ask what information the agency can legally provide.</li>
+</ul>
+<h3>Step 6 — Once you find the person</h3>
+<ol>
+<li>Call the facility using its official number and confirm the person is still there, their housing location, and the correct booking or identification number.</li>
+<li>Ask for that facility’s current visiting rules, appointment process, approved visitor requirements, ID rules, minor policies, dress code, and cancellation or lockdown procedure.</li>
+<li>Ask which official providers are used for phone calls, video visits, messaging, and deposits. Use only the provider linked by the jail or prison. Never send money to someone claiming they can “get them released” or guarantee a transfer.</li>
+<li>Ask for the exact mailing address and required envelope format before sending letters, photos, or packages. Rules differ by facility.</li>
+<li>If the person has been moved, ask which agency or facility now has custody and how to confirm the transfer.</li>
+</ol>
+<div class="note"><strong>Protect yourself from scams.</strong><br>Do not pay an unofficial locator, give out passwords or banking codes, or trust anyone promising release for a fee. Bail, court fees, inmate accounts, phone services, and release decisions are separate processes. Confirm payment instructions directly through the official agency.</div>
+<h3>What if the search still comes up empty?</h3>
+<ul>
+<li>Repeat the county search later and call the official booking desk. Ask whether booking is pending or the person was transferred, released, hospitalized, or moved to another agency’s custody.</li>
+<li>Check neighboring counties if the arrest location is uncertain or the person may have been transported.</li>
+<li>For a genuine missing-person concern, file a report now with local law enforcement. California DOJ states there is no waiting period.</li>
+<li>Keep a simple log of the date, time, agency called, phone number from the official site, person or unit spoken to, and the next step they gave you.</li>
+</ul>
+<p><strong>Important limits:</strong> The Envy List is an independent information directory, not a law-enforcement agency and not a live custody database. County, CDCR, BOP, ICE, and VINE systems have different coverage and update practices. A missing search result does not prove someone is free, safe, or not in custody. Confirm with the responsible agency. In an emergency, call 911.</p>
+<p class="small muted"><strong>Official sources for this guide:</strong> <a href="https://www.oag.ca.gov/missing" target="_blank" rel="noopener">California DOJ Missing Persons</a> · <a href="https://www.cdcr.ca.gov/contactus/" target="_blank" rel="noopener">CDCR contact information</a> · <a href="https://www.usa.gov/detained-by-ice" target="_blank" rel="noopener">USA.gov: locating someone detained by ICE</a>.</p>
+</section>
+
+<section class="panel" id="family-follow-up-tracker">
+<h2>What Happens Next? — Family Follow-Up Tracker</h2>
+<p class="muted">Keep track of the steps you have taken, what each agency told you, and when to follow up. This tracker stays in this browser on this device; it does not send information to The Envy List or any agency.</p>
+<div class="notice"><strong>Privacy reminder:</strong> Do not enter Social Security numbers, full dates of birth, medical details, passwords, or other sensitive information. Use only the minimum details needed to remember your calls.</div>
+<label for="tracker-person">Person you are trying to locate (optional)</label>
+<input id="tracker-person" type="text" maxlength="100" placeholder="Name or a private nickname" autocomplete="off">
+<label for="tracker-county">County or agency you are contacting</label>
+<input id="tracker-county" type="text" maxlength="100" placeholder="Example: San Bernardino County">
+<label for="tracker-date">Date you started</label>
+<input id="tracker-date" type="date">
+<h3>Steps to track</h3>
+<div id="tracker-steps" class="tracker-steps">
+<label class="tracker-step"><input type="checkbox" data-step="1"> Checked the correct county jail custody search.</label>
+<label class="tracker-step"><input type="checkbox" data-step="2"> Checked whether booking information may be delayed.</label>
+<label class="tracker-step"><input type="checkbox" data-step="3"> Contacted the official booking desk or facility.</label>
+<label class="tracker-step"><input type="checkbox" data-step="4"> Asked whether the person was transferred or released.</label>
+<label class="tracker-step"><input type="checkbox" data-step="5"> Checked state or federal custody if county search was unsuccessful.</label>
+<label class="tracker-step"><input type="checkbox" data-step="6"> If the person may be missing or in danger, contacted law enforcement.</label>
+<label class="tracker-step"><input type="checkbox" data-step="7"> Confirmed visitation and visitor approval requirements.</label>
+<label class="tracker-step"><input type="checkbox" data-step="8"> Confirmed phone, video, mail, messaging, and deposit instructions.</label>
+<label class="tracker-step"><input type="checkbox" data-step="9"> Set a follow-up date or next action.</label>
+</div>
+<div class="progress-wrap"><div class="progress-label"><strong>Progress</strong><span id="tracker-progress">0 of 9 steps completed</span></div><div class="progress-track"><div id="tracker-progress-bar" class="progress-bar"></div></div></div>
+<h3>Call and contact log</h3>
+<p class="muted">Record the agency, date, general response, and next step. Avoid recording sensitive personal information.</p>
+<div class="log-grid">
+<div><label for="log-agency">Agency or facility</label><input id="log-agency" type="text" maxlength="120" placeholder="Booking desk / jail name"></div>
+<div><label for="log-date">Date contacted</label><input id="log-date" type="date"></div>
+<div><label for="log-result">What they told you</label><textarea id="log-result" rows="3" maxlength="1200" placeholder="Example: No record found; asked us to call again after booking is processed."></textarea></div>
+<div><label for="log-next">Next action and follow-up date</label><textarea id="log-next" rows="3" maxlength="600" placeholder="Example: Call the facility again tomorrow morning."></textarea></div>
+</div>
+<div class="actions"><button type="button" id="add-log">Add to contact log</button><button type="button" class="secondary" id="print-tracker">Print / save as PDF</button><button type="button" class="secondary" id="export-tracker">Download tracker data</button><button type="button" class="danger" id="clear-tracker">Clear this tracker</button></div>
+<div id="tracker-log" aria-live="polite"></div>
+<p class="muted small">This is an organizational aid, not an official custody record or emergency service. If someone may be in immediate danger, call 911. If a person is missing, contact local law enforcement promptly; do not wait for an online jail search to update. Always confirm custody, visiting, and payment information directly with the responsible agency before acting.</p>
+</section>
+<style>
+#family-follow-up-tracker input[type=text],#family-follow-up-tracker input[type=date],#family-follow-up-tracker textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;background:white;color:var(--ink)}
+#family-follow-up-tracker h3{margin:22px 0 8px;color:var(--navy)}
+#family-follow-up-tracker .tracker-steps{display:grid;gap:7px}
+#family-follow-up-tracker .tracker-step{display:flex;align-items:flex-start;gap:10px;margin:0;padding:11px;border:1px solid var(--line);border-radius:9px;font-weight:500}
+#family-follow-up-tracker .tracker-step input{margin-top:5px;transform:scale(1.15)}
+#family-follow-up-tracker .progress-wrap{margin-top:16px;padding:14px;background:var(--paper);border-radius:10px}
+#family-follow-up-tracker .progress-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#family-follow-up-tracker .progress-track{height:10px;background:#dfe4eb;border-radius:99px;overflow:hidden;margin-top:9px}
+#family-follow-up-tracker .progress-bar{height:100%;width:0;background:#26734d;transition:width .2s}
+#family-follow-up-tracker .log-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#family-follow-up-tracker .actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+#family-follow-up-tracker button{border:0;border-radius:9px;padding:11px 14px;background:var(--navy);color:white;font:inherit;font-weight:700;cursor:pointer}
+#family-follow-up-tracker button.secondary{background:#e9edf2;color:var(--ink)}#family-follow-up-tracker button.danger{background:#8a3434}
+#family-follow-up-tracker .log-entry{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;background:#fff}
+#family-follow-up-tracker .log-entry button{padding:5px 9px;font-size:.85rem;margin-top:8px}
+#family-follow-up-tracker .notice{padding:12px;background:#f7f2e6;border-left:4px solid var(--gold);border-radius:7px;margin:12px 0}
+#family-follow-up-tracker .small{font-size:.9rem}
+@media(max-width:620px){#family-follow-up-tracker .log-grid{grid-template-columns:1fr}}
+@media print{header,nav,footer,#family-follow-up-tracker .actions{display:none!important}body{background:white}#family-follow-up-tracker{box-shadow:none;border:0}#family-follow-up-tracker input,#family-follow-up-tracker textarea{border:0;border-bottom:1px solid #aaa} }
+</style>
+<script>
+(function(){
+ const root=document.getElementById('family-follow-up-tracker'); if(!root)return;
+ const key='envyListFamilyTracker_v1';
+ const $=id=>document.getElementById(id);
+ let state={person:'',county:'',started:'',steps:{},logs:[]};
+ function read(){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')state={...state,...saved,steps:saved.steps||{},logs:Array.isArray(saved.logs)?saved.logs:[]};}catch(e){}}
+ function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){alert('This browser could not save the tracker. You can still print or download a copy.');}}
+ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function render(){
+  $('tracker-person').value=state.person||'';$('tracker-county').value=state.county||'';$('tracker-date').value=state.started||'';
+  root.querySelectorAll('[data-step]').forEach(el=>el.checked=!!state.steps[el.dataset.step]);
+  const count=Object.values(state.steps).filter(Boolean).length;$('tracker-progress').textContent=count+' of 9 steps completed';$('tracker-progress-bar').style.width=(count/9*100)+'%';
+  $('tracker-log').innerHTML=state.logs.length?state.logs.map((x,i)=>`<article class="log-entry"><strong>${esc(x.agency||'Agency not specified')}</strong><div class="muted">${esc(x.date||'Date not entered')}</div><p><strong>Response:</strong> ${esc(x.result||'Not entered')}</p><p><strong>Next step:</strong> ${esc(x.next||'Not entered')}</p><button type="button" data-remove="${i}" class="danger">Remove entry</button></article>`).join(''):'<p class="muted">No contact entries yet.</p>';
+ }
+ read();render();
+ ['tracker-person','tracker-county','tracker-date'].forEach(id=>$(id).addEventListener('input',e=>{state[{ 'tracker-person':'person','tracker-county':'county','tracker-date':'started'}[id]]=e.target.value;save();}));
+ root.querySelectorAll('[data-step]').forEach(el=>el.addEventListener('change',()=>{state.steps[el.dataset.step]=el.checked;save();render();}));
+ $('add-log').addEventListener('click',()=>{const agency=$('log-agency').value.trim(),date=$('log-date').value,result=$('log-result').value.trim(),next=$('log-next').value.trim();if(!agency&&!result&&!next){alert('Enter an agency or a short contact note first.');return;}state.logs.unshift({agency,date,result,next,added:new Date().toISOString()});save();$('log-agency').value='';$('log-date').value='';$('log-result').value='';$('log-next').value='';render();});
+ $('tracker-log').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;state.logs.splice(Number(b.dataset.remove),1);save();render();});
+ $('print-tracker').addEventListener('click',()=>window.print());
+ $('export-tracker').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='envy-list-family-follow-up.json';a.click();URL.revokeObjectURL(url);});
+ $('clear-tracker').addEventListener('click',()=>{if(!confirm('Clear all information saved in this tracker on this device? This cannot be undone.'))return;state={person:'',county:'',started:'',steps:{},logs:[]};save();render();});
+})();
+</script>
+
+</main>
+<footer>The Envy List · Independent information and navigation feature<br><span class="small">The Envy List is not affiliated with any county Sheriff’s Department. County links and procedures may change; verify information with the official agency.</span></footer>
+<script>
+const counties = {
+0:{name:'Alameda',url:'https://www.acgov.org/sheriff_app/',kind:'Inmate locator'},
+1:{name:'Alpine',url:'https://eldoradosheriff.citizenrims.com/incarcerated-people',kind:'Uses El Dorado County custody list'},
+2:{name:'Amador',url:'https://amadorsheriff.citizenrims.com/incarcerated-people',kind:'Custody list'},
+3:{name:'Butte',url:'https://www.buttecounty.net/1723/BCSO-Booking-Logs',kind:'Booking logs'},
+4:{name:'Calaveras',url:'https://calaveras.citizenrims.com/incarcerated-people',kind:'Custody list'},
+5:{name:'Colusa',url:'https://countyofcolusaca.gov/158/Jail',kind:'Jail information; contact jail'},
+6:{name:'Contra Costa',url:'https://inmateinfo.so.cccounty.us/',kind:'In-custody locator'},
+7:{name:'Del Norte',url:'https://delnorte.citizenrims.com/',kind:'Public custody portal'},
+8:{name:'El Dorado',url:'https://eldoradosheriff.citizenrims.com/incarcerated-people',kind:'Custody list'},
+9:{name:'Fresno',url:'https://publicinfo.fresnosheriff.org/InmateInfoV2/search.aspx',kind:'Inmate information search'},
+10:{name:'Glenn',url:'https://www.countyofglenn.net/government/departments/sheriff/jail/arrest-reports',kind:'Arrest reports'},
+11:{name:'Humboldt',url:'https://humboldtgov.org/331/Jail-Reports',kind:'Jail reports'},
+12:{name:'Imperial',url:'https://icso.imperialcounty.org/jail/',kind:'Jail information; contact jail'},
+13:{name:'Inyo',url:'https://inyosheriff.citizenrims.com/incarcerated-people',kind:'Custody list'},
+14:{name:'Kern',url:'https://www.kernsheriff.org/inmate-search',kind:'Inmate search'},
+15:{name:'Kings',url:'https://www.countyofkingsca.gov/departments/public-safety/sheriff/booking-inmate-information',kind:'Booking and inmate information'},
+16:{name:'Lake',url:'https://lakecounty.citizenrims.com/',kind:'Custody list'},
+17:{name:'Lassen',url:'https://lassen.citizenrims.com/incarcerated-people',kind:'Custody list'},
+18:{name:'Los Angeles',url:'https://app5.lasd.org/iic/',kind:'Inmate Information Center'},
+19:{name:'Madera',url:'https://inmatepublicview.maderacounty.com/',kind:'Inmate public view'},
+20:{name:'Marin',url:'https://apps.marincounty.gov/BookingLog',kind:'Booking log'},
+21:{name:'Mariposa',url:'https://www.mariposacounty.gov/2757/Daily-Booking-Report',kind:'Daily booking report'},
+22:{name:'Mendocino',url:'https://mendocinosheriff.org/corrections/',kind:'Corrections / custody information'},
+23:{name:'Merced',url:'https://inmateinquiry.co.merced.ca.us/newworld.inmateinquiry/merced',kind:'Inmate inquiry'},
+24:{name:'Modoc',url:'https://www.countyofmodoc.gov/709/Sheriff---DHP',kind:'Sheriff / jail information; contact jail'},
+25:{name:'Mono',url:'https://monosheriff.citizenrims.com/incarcerated-people',kind:'Custody list'},
+26:{name:'Monterey',url:'https://www.countyofmonterey.gov/government/departments-i-z/sheriff-coroner/about/reporting/in-custody-log',kind:'In-custody log'},
+27:{name:'Napa',url:'https://app.napacounty.gov/CJNet',kind:'Jail reports'},
+28:{name:'Nevada',url:'https://reports.nevcounty.net/justice/rdPage.aspx?rdReport=Sheriff.InCustodyInmates',kind:'Inmates in custody'},
+29:{name:'Orange',url:'https://ocsheriff.gov/inmate_information_system',kind:'Inmate Information System'},
+30:{name:'Placer',url:'https://placer-inmatesearch.atimsle.com/',kind:'Inmate search'},
+31:{name:'Plumas',url:'https://plumascounty.citizenrims.com/incarcerated-people',kind:'Custody list'},
+32:{name:'Riverside',url:'https://jimspub.riversidesheriff.org/',kind:'Inmate locator'},
+33:{name:'Sacramento',url:'https://www.sacsheriff.com/InmateInformation/SearchNames.aspx',kind:'Inmate information'},
+34:{name:'San Benito',url:'https://sanbenitocountyca.gov/departments/sheriff-s-office/units-and-divisions/corrections',kind:'Corrections; contact jail'},
+35:{name:'San Bernardino',url:'https://wp.sbcounty.gov/sheriff/corrections/inmate-locator/',kind:'Inmate locator and visiting'},
+36:{name:'San Diego',url:'https://apps.sdsheriff.net/wij/',kind:"Who's in Jail"},
+37:{name:'San Francisco',url:'https://sfsheriff.com/find-person-jail',kind:'Find a person in jail'},
+38:{name:'San Joaquin',url:'https://wic.sjgov.org/login',kind:'Inmate search'},
+39:{name:'San Luis Obispo',url:'https://www.slosheriff.org/jail-information/whos-in-custody/',kind:"Who's in custody"},
+40:{name:'San Mateo',url:'https://smc-inmatelocator.org/',kind:'Inmate locator'},
+41:{name:'Santa Barbara',url:'https://www.sbsheriff.org/home/who-is-in-custody/',kind:"Who's in custody"},
+42:{name:'Santa Clara',url:'https://eservices.sccgov.org/OVR/FindInmate/Find',kind:'Inmate search'},
+43:{name:'Santa Cruz',url:'https://jailviewer.co.santa-cruz.ca.us/',kind:'Web jail viewer'},
+44:{name:'Shasta',url:'https://www.shastacounty.gov/1448/Shasta-County-Inmate-Lookup',kind:'Inmate lookup'},
+45:{name:'Sierra',url:'https://nevadacountyca.gov/187/Search-for-an-Incarcerated-Person',kind:'Uses Nevada County inmate search'},
+46:{name:'Siskiyou',url:'https://www.siskiyoucounty.gov/745/In-Custody-Information',kind:'In-custody information'},
+47:{name:'Solano',url:'https://shfinmatesearch.solanocounty.com/',kind:'In-custody search'},
+48:{name:'Sonoma',url:'https://inmatesearch.sonomasheriff.org/JailInmateSearch/Home/',kind:'Jail inmate search'},
+49:{name:'Stanislaus',url:'https://www.scsdonline.com/online-services/inmates-list',kind:"Who's in jail list"},
+50:{name:'Sutter',url:'https://www.suttersheriff.gov/divisions/jail-division/corrections-section/inmate-custody-services/custody-status',kind:'Custody status'},
+51:{name:'Tehama',url:'https://tehamaso.org/current-inmates/',kind:'Current inmates'},
+52:{name:'Trinity',url:'https://www.trinitycounty.ca.gov/321/Sheriffs-Office',kind:'Sheriff information; contact jail'},
+53:{name:'Tulare',url:'https://tularecounty.ca.gov/sheriff/divisions/detentions1/detentions-operations/inmate-search/',kind:'Inmate search'},
+54:{name:'Tuolumne',url:'https://tcso-inmatesearch.atimsle.com/',kind:'Public inmate search'},
+55:{name:'Ventura',url:'https://sheriff.venturacounty.gov/inmate-information/inmate-search/',kind:'Inmate search'},
+56:{name:'Yolo',url:'https://yolocountysheriff.com/transparency/crime-data-booking-status/',kind:'Booking status'},
+57:{name:'Yuba',url:'https://yubacounty.citizenrims.com/map',kind:'Inmate search / custody portal'}
+};
+const select=document.getElementById('county'),status=document.getElementById('status');
+function choose(i){select.value=String(i);const c=counties[i];status.textContent=c.name+' County selected. Resource type: '+c.kind+'.';}
+function openSelected(){const c=counties[Number(select.value)];status.textContent=c.name+' County selected. Opening: '+c.kind+'.';window.open(c.url,'_blank','noopener,noreferrer');}
+document.getElementById('openBtn').addEventListener('click',openSelected);
+select.addEventListener('change',()=>{const c=counties[Number(select.value)];status.textContent=c.name+' County selected. Resource type: '+c.kind+'.';});
+const grid=document.getElementById('countyGrid');
+Object.keys(counties).forEach(k=>{const c=counties[k];const card=document.createElement('div');card.className='county';const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.name+' County ↗';const p=document.createElement('p');p.textContent=c.kind;card.append(a,p);grid.append(card);});
+</script>
+<section class="research-batch" style="margin:2rem 0;padding:1.25rem;border:1px solid #d7d7d7;border-radius:12px">
+<h2>Additional county visitation profiles — official sources checked December 26, 2026</h2>
+<h3>Santa Cruz County</h3>
+<p>The Sheriff’s Corrections FAQ directs the public to the official Web Jail Viewer for booking information and says booking information is usually available within a few hours; the Main Jail number is (831) 454-7800. Visitation depends on housing location and classification. Visitors must be approved and follow ID, dress, and conduct rules. The official Main Jail page says non-contact visits are available weekly at the Main Jail, Blaine, Rountree, and the Rehabilitation and Reentry Facility; family contact visits are limited to eligible people housed at Blaine Street or the Rehabilitation and Reentry Facility. Scheduling is through Reception Monday–Thursday, 8:00 a.m.–3:30 p.m.; no same-day scheduling. Weekend slots are scheduled for the same week. Adult photo ID is required; minors must be accompanied by a parent/legal guardian, with supporting documents specified by the jail. The county notes schedules can change; call to confirm.</p>
+<p><a href="https://jailviewer.co.santa-cruz.ca.us/" target="_blank" rel="noopener">Official Web Jail Viewer</a> · <a href="https://www.shf.santacruzcountyca.gov/SheriffHome/OurAgency/Corrections/CorrectionsFAQ.aspx" target="_blank" rel="noopener">Official Corrections FAQ</a> · <a href="https://www.shf.santacruzcountyca.gov/SheriffHome/OurAgency/Corrections/SantaCruzMainJail.aspx" target="_blank" rel="noopener">Official Main Jail rules</a></p>
+<h3>Santa Barbara County</h3>
+<p>The official Who Is In Custody page provides a name/CID lookup and lists custody phone numbers: Main Jail (805) 681-4260 and North Branch Jail (805) 554-3100. Visitation differs by custody division. South County visits are non-contact, facility schedules vary, and the general limit is two visits per week. North County Northern Branch Jail requires visitor registration and approval through ViaPath before scheduling; published visiting hours are daily 8:00 a.m.–5:00 p.m., appointments start on the hour, check-in is 30 minutes early, and the published limit is four visits per week. The general rules require valid photo ID, a maximum of two visitors including children at a time, and a parent or legal guardian to accompany minors. Reservations can change or be cancelled, so verify the specific facility schedule.</p>
+<p><a href="https://www.sbsheriff.org/home/who-is-in-custody/" target="_blank" rel="noopener">Official Who Is In Custody lookup</a> · <a href="https://www.sbsheriff.org/command-and-divisions/custody-operations/south-county-custody-operations-division/visit-an-inmate/" target="_blank" rel="noopener">Official visitation rules</a> · <a href="https://santabarbaraca.gtlvisitme.com/app" target="_blank" rel="noopener">ViaPath visitor registration</a></p>
+<h3>Nevada County</h3>
+<p>The official Inmates in Custody report functions as both a current custody list and a visiting-hours list for Wayne Brown Correctional Facility. It publishes public visiting hours Tuesday–Friday, 9:00 a.m.–6:00 p.m., by appointment only; arrangements must be made with the incarcerated person. The county lists lobby visiting hours as 9:00–11:30 a.m., 12:30–4:00 p.m., and 5:00–6:00 p.m. Call (530) 265-1291 for the person's specific visiting hours. Visits may be suspended without warning. The county says the Truckee temporary-housing facility does not permit personal visits. This is the county’s official public custody/visitation report, not a separate general-purpose locator form.</p>
+<p><a href="https://reports.nevcounty.net/justice/rdPage.aspx?rdReport=Sheriff.InCustodyInmates" target="_blank" rel="noopener">Official Nevada County inmates-in-custody and visiting-hours report</a> · <a href="https://www.nevadacountyca.gov/187/Search-for-an-Incarcerated-Person" target="_blank" rel="noopener">Official search and facility information</a></p>
+<p><strong>Research status:</strong> These three profiles bring the documented official visitation-policy count to 17 of 58. The remaining 41 counties still require the same county-specific review. Booking links and visitation rules are recorded separately; no county’s rules are applied to another county.</p>
+</section>
+
+<section class="research">
+<h2>Additional county research — next verified batch</h2>
+<p>Official county sources checked December 26, 2026. Rules are facility-specific where stated. Always confirm current availability with the facility before travel.</p>
+<h3>Alameda County</h3>
+<p>Santa Rita Jail visits are appointment-only. Visitors may book online up to three days ahead; same-day appointments are not offered. Visits are 30 minutes, and an incarcerated person is limited to one visit per day. Each adult visitor must register; visitors under 18 must be accompanied by a parent or legal guardian. Government photo identification is required. The Sheriff lists restrictions for visitors with recent jail confinement, felony convictions, probation, or parole; written authorization may be required. Visitors and property are subject to search. Call Santa Rita Jail at (925) 551-6500 for assistance and check the official page for the current reservation process.</p>
+<p><a href="https://www.alamedasheriff.gov/community/santa-rita-jail-visiting" target="_blank" rel="noopener">Official Santa Rita Jail visiting rules</a> · <a href="https://www.alamedacountyca.gov/sheriff_app/inmateQuestion.do" target="_blank" rel="noopener">Official Alameda inmate information FAQ</a></p>
+<h3>Butte County</h3>
+<p>The county publishes two 45-minute in-person visits per week per incarcerated person, generally one on Saturday and one on Sunday. Visitors register at the West Facility visiting area or Main Jail lobby according to the person's housing location, complete a visitor form, and present valid government photo identification. The county says people with felony convictions may not enter jail property without prior written permission from the Jail Administrator. The official Corrections page also links to public visiting rules and video visitation. Visiting times should be checked by housing location; the county's automated schedule line is (530) 538-7471.</p>
+<p><a href="https://www.buttecounty.net/1010/Corrections-Division" target="_blank" rel="noopener">Official Butte County Corrections and visitation page</a> · <a href="https://www.buttecounty.net/DocumentCenter/View/16701/BCSO-Jail-Information-Handbook-November-2025?bidId=" target="_blank" rel="noopener">Official jail information handbook</a></p>
+<h3>Contra Costa County</h3>
+<p>Contra Costa operates multiple detention facilities, and visiting schedules differ by facility. At Martinez Detention Facility, the county lists several daily visiting blocks; up to four visitors may attend at one time. Visitors must be scheduled and complete check-in at least 30 minutes before the end of a visiting block. The West County facility has a separate schedule and process. The county directs custody-status questions to Custody Services at (925) 646-4496, available 24 hours a day. Use the official facility page for the location and current schedule rather than assuming the Martinez timetable applies countywide.</p>
+<p><a href="https://www.cocosheriff.org/bureaus/custody-services/visiting-an-inmate" target="_blank" rel="noopener">Official Contra Costa visiting schedules</a> · <a href="https://www.cocosheriff.org/bureaus/custody-services/martinez-detention-facility" target="_blank" rel="noopener">Martinez Detention Facility</a> · <a href="https://www.contracosta.ca.gov/FAQ/Topic?mobile=ON&topic=99" target="_blank" rel="noopener">County custody-information FAQ</a></p>
+<h3>El Dorado County</h3>
+<p>El Dorado has separate Placerville and South Lake Tahoe jail schedules. Visits are first-come, first-served. The county lists a maximum of one visitor at a time, with a minor allowed when accompanied under the stated parent or legal-guardian rules. Each visitor and incarcerated person is generally limited to three 30-minute visits per week, with no more than one visit per day unless jail administration approves otherwise. Photo identification is required. The county publishes a detailed dress code and prohibits personal property, including phones and cameras, in the visiting area. Evening visits may be cancelled; call the jail before travelling. The listed phone provider is NCIC.</p>
+<p><a href="https://www.eldoradocounty.ca.gov/Public-Safety-Justice/Safety-Justice/sheriff/custody/visiting" target="_blank" rel="noopener">Official El Dorado visiting schedules and rules</a> · <a href="https://www.eldoradocounty.ca.gov/Public-Safety-Justice/Safety-Justice/sheriff" target="_blank" rel="noopener">Official El Dorado Sheriff’s Office and current-inmate entry point</a></p>
+<h3>Humboldt County</h3>
+<p>The Humboldt County Correctional Facility generally allows at least two half-hour visiting sessions per week, one session per day, on a first-come, first-served basis. Visitors complete a request form in the public lobby and submit it at least 30 minutes before the requested session, with acceptable identification. The county warns that visits can be cancelled or temporary schedules used during emergencies; people travelling from outside the Eureka area are advised to call first. Confirm the person's housing schedule directly with the facility before making the trip.</p>
+<p><a href="https://www.humboldtgov.org/312/Visiting-Inmates" target="_blank" rel="noopener">Official Humboldt County visiting instructions</a></p>
+<h3>Imperial County</h3>
+<p>The Imperial County Sheriff’s Office jail page directs families to call (442) 265-2266 for visitation information and publishes visitation rules and regulations. The county's jail page also links to GettingOut for deposits to an incarcerated person's account. The official page reviewed here does not establish a public inmate-search portal or a complete public visitation schedule, so those details are marked for direct confirmation rather than guessed. The Sheriff's contact page separately lists the jail-visitation line.</p>
+<p><a href="https://icso.imperialcounty.org/jail/" target="_blank" rel="noopener">Official Imperial County jail information, visitation and deposits</a> · <a href="https://new.icso.imperialcounty.org/contact-us/" target="_blank" rel="noopener">Official Sheriff contact directory</a></p>
+<h3>Inyo County</h3>
+<p>Inyo County lists visiting on Saturday and Sunday from 9:00 a.m. to 4:00 p.m., with a lunch closure from 11:45 a.m. to 1:00 p.m. Visitors may call after 8:00 a.m. on the day of the intended visit to request an appointment, or arrive and wait for an available session. Visitors must sign in before 2:00 p.m. Visits are non-contact, limited to one 30-minute visit per incarcerated person per day, and no more than two visitors including children may attend at once. Minors generally need a parent or guardian; the county lists a specific exception for ages 12–18 visiting their biological parent. Photo ID may be required. Jail phone: (760) 878-0370.</p>
+<p><a href="https://www.inyocounty.us/services/sheriff/jail" target="_blank" rel="noopener">Official Inyo County Jail visiting and inmate information</a></p>
+<h3>Kings County — booking lookup resource identified</h3>
+<p>Kings County publishes an official Inmate Locator through its Booking/Inmate Information page and says the information is updated hourly. The search result reviewed here did not provide enough current visitation detail to document visitor eligibility, hours, scheduling, or restrictions; those items remain pending official verification.</p>
+<p><a href="https://www.countyofkingsca.gov/departments/public-safety/sheriff/booking-inmate-information" target="_blank" rel="noopener">Official Kings County Booking/Inmate Information and locator</a></p>
+<h3>Lake County</h3>
+<p>Lake County's Hill Road Correctional Facility provides an online in-custody list, booking records, visiting information, account deposits, mail, and telephone guidance. Visiting rules allow up to two adults and two children at one time, subject to supervision and age-appropriateness. Visitors must register and provide identification. Housing Unit B and Booking visits require reservations at least 24 hours ahead by calling (707) 262-4240, extension 6, Monday through Friday, 8:00 a.m. to 3:30 p.m.; these visits are non-contact. The county lists ICSolutions for prepaid collect calls and JailATM for video visitation/tablet services. Confirm the person's housing unit and current visit instructions before going.</p>
+<p><a href="https://www.lakecountyca.gov/566/Jail" target="_blank" rel="noopener">Official Lake County Jail and custody information</a> · <a href="https://www.lakecountyca.gov/960/Visiting-information" target="_blank" rel="noopener">Official Lake County visiting rules</a> · <a href="https://www.lakecountyca.gov/957/Inmate-Mail-Telephone" target="_blank" rel="noopener">Official mail, telephone, email and video information</a></p>
+<p><strong>Research status:</strong> Eight additional counties now have official visitation guidance documented in this batch, bringing the county visitation-policy profile count to 25 of 58. Kings County's official booking locator has also been identified, but its visitation policy remains unverified. The remaining 33 counties still need individual research. Service vendors and rules are recorded only where supported by official county sources.</p>
+</section>
+
+</body></html>
