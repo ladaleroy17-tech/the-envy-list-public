@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop — The Envy List</title>
+<meta name="description" content="The Envy List is a non-nude prison photo catalog and family resource platform. Real people. Real connections. Real resources.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit}img{max-width:100%;display:block}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.96);border-bottom:2px solid #c9971c;padding:10px 14px}
+.brand{font-family:Georgia,serif;color:#f4c542;font-weight:700;letter-spacing:.08em;font-size:20px;text-align:center}
+.brand small{display:block;color:#fff;font-family:Arial;font-size:9px;letter-spacing:.35em}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;padding:9px 11px;border:1px solid #8a6410;border-radius:999px;color:#ffe9a8}
+nav a:focus,nav a:hover,.btn:focus,.btn:hover{outline:2px solid #fff;outline-offset:2px}
+.hero{background:#000}.hero img{width:100%;height:auto}
+.wrap{width:min(1180px,100%);margin:auto;padding:22px 16px 44px}
+.mission{text-align:center;padding:28px 18px;border:1px solid #c9971c;border-radius:24px;background:radial-gradient(circle at top,#2a1d02,#080808 65%);box-shadow:0 0 35px rgba(201,151,28,.25)}
+.crown{font-size:42px;color:#f4c542;line-height:1}h1,h2{font-family:Georgia,serif;color:#f4c542;line-height:1.05}h1{font-size:clamp(38px,10vw,72px);margin:6px 0}h2{font-size:clamp(30px,7vw,48px);margin:4px 0 14px}
+.eyebrow{color:#f4c542;letter-spacing:.28em;font-size:11px;font-weight:700;text-transform:uppercase}
+.ribbon{display:inline-block;background:linear-gradient(#ffe58a,#c9971c,#8a6410);color:#111;font-weight:900;letter-spacing:.18em;padding:8px 18px;border-radius:4px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.pillar{border-top:1px solid #c9971c;padding-top:12px;font-weight:800;font-size:13px;letter-spacing:.08em}.pillar span{display:block;font-size:28px;color:#f4c542}
+.cta{display:grid;gap:14px;margin-top:20px}.btn{display:block;text-decoration:none;text-align:center;border:2px solid #f4c542;border-radius:20px;padding:18px 14px;background:linear-gradient(180deg,#1c1402,#000);box-shadow:inset 0 0 22px rgba(244,197,66,.22)}
+.btn strong{display:block;font-family:Georgia,serif;font-size:28px;color:#f4c542;letter-spacing:.04em}.btn small{letter-spacing:.12em;font-size:11px}
+section{scroll-margin-top:118px}.panel{margin-top:26px;padding:24px 18px;border:1px solid #8a6410;border-radius:24px;background:linear-gradient(180deg,#111,#050505)}
+.catalog-grid{display:grid;gap:16px}.catalog-grid figure{margin:0;border:2px solid #c9971c;border-radius:18px;overflow:hidden;background:#000}.catalog-grid figcaption{padding:12px 14px;color:#ffe9a8;font-weight:700}
+.guide{display:grid;gap:12px}.guide div{background:#fff;color:#111;border-radius:16px;padding:16px}.guide b{color:#8a6410}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.photo-pick{display:flex;align-items:center;gap:9px;padding:14px 12px;border:1px solid #8a6410;border-radius:14px;background:#0d0d0d;cursor:pointer;min-height:58px}
+.photo-pick:has(input:checked){background:linear-gradient(#ffe58a,#d9a51f);color:#111;border-color:#fff}
+.photo-pick input{width:22px;height:22px;accent-color:#8a6410}.photo-num{font-family:Georgia,serif;font-size:22px;font-weight:900;color:#f4c542}.photo-pick:has(input:checked) .photo-num{color:#111}.price{margin-left:auto;font-weight:900}
+.order-box{position:static;background:#fff;color:#111;border:3px solid #f4c542;border-radius:20px;padding:18px;box-shadow:0 12px 35px rgba(0,0,0,.65)}
+.order-box h3{margin:0 0 8px;font-family:Georgia,serif}.total{font-size:34px;font-weight:900}.warning{font-weight:800;color:#8a1c1c}.ok{font-weight:800;color:#176b2d}
+button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(#ffe58a,#c9971c);color:#111;cursor:pointer;margin:6px 6px 0 0}button.secondary{background:#111;color:#ffe9a8;border:1px solid #c9971c}
+.family-grid{display:grid;gap:11px}.family-card{text-decoration:none;padding:18px;border:1px solid #c9971c;border-radius:18px;background:#0d0d0d;font-family:Georgia,serif;font-size:20px;color:#ffe9a8}.family-card span{color:#f4c542;margin-right:10px}
+.notice{border-left:4px solid #f4c542;background:#1c1402;padding:12px 14px}.text-link{color:#f4c542;font-weight:800}
+.search{width:100%;padding:16px;border-radius:999px;border:2px solid #c9971c;background:#000;color:#fff;font-size:17px;margin:10px 0 18px}
+.counties{display:grid;gap:12px}.county{background:#fff;color:#111;border-radius:18px;padding:18px}.county h3{margin:0 0 8px;font-family:Georgia,serif}
+.status{display:inline-block;background:#111;color:#f4c542;font-size:11px;font-weight:900;letter-spacing:.12em;padding:5px 9px;border-radius:999px}
+footer{border-top:2px solid #c9971c;padding:30px 18px 44px;text-align:center;background:#000}footer nav{justify-content:flex-start}
+@media(min-width:760px){.cta,.catalog-grid,.guide{grid-template-columns:1fr 1fr}.photo-grid{grid-template-columns:repeat(4,1fr)}.family-grid,.counties{grid-template-columns:repeat(3,1fr)}.brand{text-align:left}nav{justify-content:center}}
+@media(min-width:1080px){.photo-grid{grid-template-columns:repeat(5,1fr)}.counties{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><header class="top"><div class="brand">♛ THE ENVY LIST<small>PRISON PHOTO CATALOG</small></div><nav aria-label="Main navigation"><a href="index.html">HOME</a><a href="gallery.html">GALLERY</a><a href="shop.html">SHOP</a><a href="family-help.html">FAMILY HELP</a><a href="directories.html">DIRECTORIES</a><a href="about.html">ABOUT</a><a href="about.html#contact">CONTACT</a></nav></header><main><section class="panel" id="shop"><p class="eyebrow">Family Shop</p><h2>Shop for Your Loved One</h2><p>This is The Envy List Shop — our own shop. Order flowers, teddy bears, stationery, and cards from us and we send them to whoever you want to receive them. Inmates pay by money order only; families can pay through Zelle: 909-258-5070. Plus $15 shipping and handling per order.</p>
+<h2>Search Books</h2><p>Books must ship directly from a bookstore, distributor, or publisher to the institution, addressed with full name and CDCR / booking number. Paperback is smoothest.</p>
+<label for="book-search"><strong>Search for a book</strong></label><input class="search" id="book-search" type="search" placeholder="Type a book title or author…"><button type="button" id="book-go">SEARCH BOOKS ›</button>
+</section></main><footer><nav aria-label="Footer navigation"><a href="index.html">HOME</a><a href="gallery.html">GALLERY</a><a href="shop.html">SHOP</a><a href="family-help.html">FAMILY HELP</a><a href="directories.html">DIRECTORIES</a><a href="about.html">ABOUT</a></nav><p>The Envy List — Real People. Real Connections. Real Resources.</p></footer><script>document.getElementById('book-go').addEventListener('click',()=>{const q=document.getElementById('book-search').value.trim();if(q)window.open('https://www.amazon.com/s?k='+encodeURIComponent(q+' paperback book'),'_blank');});</script></body></html></body></html>
