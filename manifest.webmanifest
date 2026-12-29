@@ -1,0 +1,18 @@
+{
+  "name": "The Envy List",
+  "short_name": "Envy List",
+  "description": "Non-nude photography catalog and California family-connection resource platform.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#c9a227",
+  "icons": [
+    {
+      "src": "assets/homepage-original.jpg",
+      "sizes": "1290x726",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
