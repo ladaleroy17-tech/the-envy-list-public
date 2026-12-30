@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>The Envy List — Internal Sales Counter</title>
+<style>body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif;padding:16px}h1{color:#e8c766}.card{background:#141414;border:1px solid #c9a227;border-radius:16px;padding:16px;margin:14px 0}label{display:block;margin:10px 0 4px;color:#ffe9a8;font-weight:700}select,input,button{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;font-size:16px}button{background:#c9a227;color:#000;font-weight:800;border:0;margin-top:12px}button.alt{background:#222;color:#ffe9a8;border:1px solid #c9a227}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #333;text-align:left}.tot{font-size:20px;color:#ffe9a8;font-weight:800}.del{background:#7a1010;color:#fff;padding:8px}</style></head><body>
+<h1>👑 THE ENVY LIST</h1><p>Internal Sales Counter — private, not linked in public navigation.</p>
+<div class="card"><h2>Add Sale</h2><form id="f"><label>Photo</label><select id="photo" required></select><label>Date</label><input id="date" type="date" required><label>Quantity</label><input id="qty" type="number" min="1" value="1" required><label>Payment</label><select id="pay"><option>Money Order</option><option>Zelle</option><option>Cash</option><option>Other</option></select><button>Add Sale</button></form></div>
+<div class="card"><div class="tot" id="totals"></div><h2>Totals by Model</h2><div id="models"></div><h2>Totals by Photo</h2><div id="photos"></div></div>
+<div class="card"><h2>Sales Log</h2><div id="log"></div><button class="alt" id="csv">Export CSV</button><button class="alt" id="json">Export JSON (App Sync)</button><label>Import JSON (App Sync)</label><input id="import" type="file" accept="application/json"></div>
+<script>
+const CATALOG=[["001","4.U.2.N.V."],["002","Lena"],["003","Dawn"],["004","Dawn"],["005","Dawn"],["006","4.U.2.N.V."],["007","4.U.2.N.V."],["008","4.U.2.N.V."],["009","4.U.2.N.V."],["010","4.U.2.N.V."],["011","4.U.2.N.V."],["012","Ash"],["013","Ash"],["014","Ash"],["015","Ash"],["016","Ash"],["017","Ash"],["018","Ash"],["019","Ash"],["020","Ash"]];
+const KEY="envyListSalesCounterV1";let sales=JSON.parse(localStorage.getItem(KEY)||"[]");
+const $=id=>document.getElementById(id);$("photo").innerHTML=CATALOG.map(x=>`<option value="${x[0]}">#${x[0]} — ${x[1]}</option>`).join("");$("date").value=new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(sales));render()}
+function totals(){let byPhoto={},byModel={},qty=0;CATALOG.forEach(x=>byPhoto[x[0]]=0);sales.forEach(s=>{byPhoto[s.photo]=(byPhoto[s.photo]||0)+s.qty;byModel[s.model]=(byModel[s.model]||0)+s.qty;qty+=s.qty});return{byPhoto,byModel,qty,revenue:qty}}
+function render(){let t=totals();$("totals").textContent=`Total sold: ${t.qty} photos • Revenue: $${t.revenue.toFixed(2)}`;
+$("models").innerHTML="<table>"+Object.entries(t.byModel).map(x=>`<tr><td>${x[0]}</td><td>${x[1]} sold</td><td>$${x[1].toFixed(2)}</td></tr>`).join("")+"</table>";
+$("photos").innerHTML="<table><tr><th>Photo</th><th>Model</th><th>Sold</th><th>Revenue</th></tr>"+CATALOG.map(x=>`<tr><td>#${x[0]}</td><td>${x[1]}</td><td>${t.byPhoto[x[0]]}</td><td>$${t.byPhoto[x[0]].toFixed(2)}</td></tr>`).join("")+"</table>";
+$("log").innerHTML=sales.length?"<table><tr><th>Date</th><th>Photo</th><th>Model</th><th>Qty</th><th>Payment</th><th></th></tr>"+sales.map((s,i)=>`<tr><td>${s.date}</td><td>#${s.photo}</td><td>${s.model}</td><td>${s.qty}</td><td>${s.payment}</td><td><button class="del" onclick="delSale(${i})">Delete</button></td></tr>`).join("")+"</table>":"No sales yet."}
+window.delSale=i=>{sales.splice(i,1);save()};
+$("f").onsubmit=e=>{e.preventDefault();let p=$("photo").value,m=CATALOG.find(x=>x[0]===p)[1];sales.push({photo:p,model:m,date:$("date").value,qty:+$("qty").value,payment:$("pay").value,price:1});save()};
+function download(name,text,type){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$("csv").onclick=()=>download("envy-list-sales.csv","date,photo,model,qty,payment,revenue\n"+sales.map(s=>[s.date,s.photo,s.model,s.qty,s.payment,s.qty].join(",")).join("\n"),"text/csv");
+$("json").onclick=()=>download("envy-list-sales.json",JSON.stringify(exportData(),null,2),"application/json");
+function exportData(){return{app:"The Envy List",version:1,exportedAt:new Date().toISOString(),catalog:CATALOG.map(x=>({photo:x[0],model:x[1],price:1})),sales,totals:totals()}}
+$("import").onchange=e=>{let r=new FileReader();r.onload=()=>{let d=JSON.parse(r.result);sales=Array.isArray(d)?d:d.sales;save()};r.readAsText(e.target.files[0])};
+window.EnvyListCounter={version:"1.0.0",catalog:CATALOG,getSales:()=>[...sales],getTotals:totals,addSale:(photo,qty=1,payment="Money Order",date=new Date().toISOString().slice(0,10))=>{let m=CATALOG.find(x=>x[0]===photo)?.[1];if(!m)throw Error("Unknown photo");sales.push({photo,model:m,date,qty,payment,price:1});save()},exportJSON:exportData,importJSON:d=>{sales=Array.isArray(d)?d:d.sales;save()}};
+render();
+</script></body></html>
