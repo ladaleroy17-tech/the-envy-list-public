@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c9a227"><title>The Envy List — Model Insights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:16px;max-width:760px;margin-inline:auto}
+h1{color:#e8c766;margin:.2em 0}.sub{color:#ffe9a8}.card{background:#141414;border:1px solid #c9a227;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 6px;color:#ffe9a8;font-weight:700}select,input,button{width:100%;padding:13px;border-radius:10px;font-size:16px}
+button{background:#c9a227;color:#000;font-weight:800;border:0;margin-top:12px;cursor:pointer}button.alt{background:#222;color:#ffe9a8;border:1px solid #c9a227}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#0b0b0b;border:1px solid #6b5510;border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;color:#ffe58a}.stat span{color:#ddd;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 6px;border-bottom:1px solid #333;text-align:left}td:last-child,th:last-child{text-align:right}
+.bar-row{display:grid;grid-template-columns:52px 1fr 34px;gap:10px;align-items:center;margin:10px 0}.track{height:20px;background:#2a2a2a;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#8a6d12,#e8c766);border-radius:99px;min-width:0;transition:width .3s}.empty{color:#bbb}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat b{font-size:23px}}
+</style></head><body>
+<h1>👑 THE ENVY LIST</h1><p class="sub"><b>Model Insights</b> — see your own photos, your own sales.</p>
+
+<div class="card"><label for="model">Select yourself</label>
+<select id="model"><option>4.U.2.N.V.</option><option>Lena</option><option>Dawn</option><option>Ash</option></select>
+<p class="empty" id="range"></p></div>
+
+<div class="grid">
+<div class="stat"><b id="totalSold">0</b><span>Total photos sold</span></div>
+<div class="stat"><b id="revenue">$0.00</b><span>Total revenue ($1 each)</span></div>
+<div class="stat"><b id="best">—</b><span>Best-selling photo</span></div>
+<div class="stat"><b id="photoCount">0</b><span>Your photos in catalog</span></div>
+</div>
+
+<div class="card"><h2>Sales by Photo</h2><div id="chart"></div></div>
+<div class="card"><h2>Your Photos</h2><div id="photos"></div></div>
+
+<div class="card"><h2>App Sync</h2><p class="empty">Reads the same sales as the internal counter on this device. Import an EnvyListCounter JSON export to sync from the app or another device.</p>
+<label for="import">Import JSON</label><input id="import" type="file" accept="application/json,.json">
+<button class="alt" id="refresh">Refresh Insights</button></div>
+
+<script>
+const CATALOG=[["001","4.U.2.N.V."],["002","Lena"],["003","Dawn"],["004","Dawn"],["005","Dawn"],["006","4.U.2.N.V."],["007","4.U.2.N.V."],["008","4.U.2.N.V."],["009","4.U.2.N.V."],["010","4.U.2.N.V."],["011","4.U.2.N.V."],["012","Ash"],["013","Ash"],["014","Ash"],["015","Ash"],["016","Ash"],["017","Ash"],["018","Ash"],["019","Ash"],["020","Ash"]];
+const MODELS=["4.U.2.N.V.","Lena","Dawn","Ash"];
+const KEY="envyListSalesCounterV1"; // same storage as internal-counter.html
+const $=id=>document.getElementById(id);
+let sales=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(d)?d:(d.sales||[])}catch(e){return[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(sales))}
+function insights(model){
+  const mine=CATALOG.filter(x=>x[1]===model);
+  const byPhoto={};mine.forEach(x=>byPhoto[x[0]]=0);
+  let total=0;
+  sales.forEach(s=>{const entry=CATALOG.find(x=>x[0]===String(s.photo).padStart(3,"0"));const m=s.model||(entry&&entry[1]);
+    if(m===model&&entry&&entry[1]===model){const q=+s.qty||0;byPhoto[entry[0]]+=q;total+=q}});
+  let best=null;mine.forEach(x=>{if(best===null||byPhoto[x[0]]>byPhoto[best])best=x[0]});
+  if(total===0)best=null;
+  return{model,photos:mine.map(x=>({photo:x[0],model:x[1],sold:byPhoto[x[0]],revenue:byPhoto[x[0]]})),
+    photoCount:mine.length,totalSold:total,revenue:total,bestSeller:best?{photo:best,sold:byPhoto[best],revenue:byPhoto[best]}:null};
+}
+function render(){
+  const model=$("model").value,t=insights(model),max=Math.max(1,...t.photos.map(p=>p.sold));
+  $("range").textContent=t.photos.length?("Your catalog photos: "+t.photos.map(p=>"#"+p.photo).join(", ")):"No photos yet.";
+  $("totalSold").textContent=t.totalSold;$("revenue").textContent="$"+t.revenue.toFixed(2);
+  $("best").textContent=t.bestSeller?("#"+t.bestSeller.photo+" · "+t.bestSeller.sold):"—";
+  $("photoCount").textContent=t.photoCount;
+  $("chart").innerHTML=t.photos.map(p=>`<div class="bar-row"><span>#${p.photo}</span><div class="track"><div class="fill" style="width:${p.sold/max*100}%"></div></div><b>${p.sold}</b></div>`).join("");
+  $("photos").innerHTML="<table><tr><th>Photo</th><th>Model</th><th>Sold</th><th>Revenue</th></tr>"+
+    t.photos.map(p=>`<tr><td>#${p.photo}</td><td>${p.model}</td><td>${p.sold}</td><td>$${p.revenue.toFixed(2)}</td></tr>`).join("")+"</table>"+
+    (t.totalSold===0?'<p class="empty">No sales recorded for you yet — your numbers will show here as photos sell.</p>':"");
+}
+function importJSON(d){const incoming=Array.isArray(d)?d:d.sales;if(!Array.isArray(incoming))throw Error("Invalid EnvyListCounter JSON");sales=incoming;save();render();return insights($("model").value)}
+$("model").onchange=render;
+$("refresh").onclick=()=>{sales=load();render()};
+$("import").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{importJSON(JSON.parse(r.result))}catch(err){alert("Could not import that file.")}};r.readAsText(f)};
+window.addEventListener("storage",e=>{if(e.key===KEY){sales=load();render()}});
+window.EnvyModelInsights={version:"1.0.0",models:MODELS,catalog:CATALOG.map(x=>({photo:x[0],model:x[1],price:1})),
+  getInsights:insights,getAllInsights:()=>MODELS.map(insights),
+  selectModel:m=>{if(!MODELS.includes(m))throw Error("Unknown model");$("model").value=m;render();return insights(m)},
+  refresh:()=>{sales=load();render();return insights($("model").value)},
+  importJSON,exportJSON:()=>({app:"The Envy List",version:1,exportedAt:new Date().toISOString(),catalog:window.EnvyModelInsights.catalog,sales,insights:MODELS.map(insights)})};
+render();
+</script></body></html>
